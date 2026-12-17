@@ -1,0 +1,55 @@
+date,match,outcome,pick,model_home,model_draw,model_away,confidence,hl_ask,pinnacle_fair,model_prob,score,result,correct,reviewed,no_team,no_model_prob,no_ask,no_correct
+2026-11-29,Brighton – Newcastle,Brighton thắng,Brighton,0.524,0.238,0.238,cao,0.63,0.622,0.524,0-1,Newcastle thắng,0,2026-11-30,Newcastle,0.762,,0
+2026-11-29,Lyon – Monaco,Lyon thắng,Lyon,0.442,0.269,0.289,cao,0.41,0.415,0.442,1-3,Monaco thắng,0,2026-11-30,Monaco,0.711,,0
+2026-11-29,Como – Juventus,Como thắng,Como,0.421,0.29,0.289,trung bình,0.504,0.501,0.421,3-0,Como thắng,1,2026-11-30,Juventus,0.711,,1
+2026-11-29,Sunderland – Tottenham,Tottenham thắng,Tottenham,0.3,0.284,0.416,trung bình,0.503,0.495,0.416,0-2,Tottenham thắng,1,2026-11-30,Sunderland,0.7,,1
+2026-11-29,Dortmund – Leverkusen,Dortmund thắng,Dortmund,0.428,0.225,0.347,trung bình,0.454,0.447,0.428,1-2,Leverkusen thắng,0,2026-11-30,Leverkusen,0.653,,0
+2026-11-29,Real Sociedad – Sevilla,Real Sociedad thắng,Real Sociedad,0.418,0.238,0.344,thấp / khó đoán,0.46,0.457,0.418,2-4,Sevilla thắng,0,2026-11-30,Sevilla,0.656,,0
+2026-11-29,Arsenal – Man City,Arsenal thắng,Arsenal,0.404,0.257,0.339,thấp / khó đoán,0.49,0.487,0.404,2-2,Hòa,0,2026-11-30,Man City,0.661,,1
+2026-11-29,Everton – Liverpool,Liverpool thắng,Liverpool,0.351,0.251,0.398,thấp / khó đoán,0.559,0.556,0.398,1-1,Hòa,0,2026-11-30,Everton,0.649,,1
+2026-12-01,Bayern – Hertha,Bayern thắng,Bayern,0.555,0.216,0.229,cao,0.75732,,0.555,6-1,Bayern thắng,1,2026-12-02,Hertha,0.771,,1
+2026-12-01,Inter – Genoa,Inter thắng,Inter,0.623,0.204,0.173,cao,0.79249,,0.623,1-0,Inter thắng,1,2026-12-02,Genoa,0.827,,1
+2026-12-01,Coventry – Ipswich,Coventry thắng,Coventry,0.448,0.246,0.306,trung bình,0.40525,,0.448,2-0,Coventry thắng,1,2026-12-02,Ipswich,0.694,,1
+2026-12-02,Brentford – Arsenal,Arsenal thắng,Arsenal,0.328,0.27,0.402,thấp / khó đoán,0.48844,,0.402,1-1,Hòa,0,2026-12-03,Brentford,0.672,,1
+2026-12-02,Man City – Leeds,Man City thắng,Man City,0.437,0.246,0.317,trung bình,0.58667,,0.437,2-0,Man City thắng,1,2026-12-03,Leeds,0.683,,1
+2026-12-02,Newcastle – Man United,Newcastle thắng,Newcastle,0.514,0.217,0.269,cao,0.41867,,0.514,2-1,Newcastle thắng,1,2026-12-03,Man United,0.731,,1
+2026-12-02,Aston Villa – Everton,Aston Villa thắng,Aston Villa,0.506,0.231,0.263,cao,0.48994,,0.506,2-1,Aston Villa thắng,1,2026-12-03,Everton,0.737,,1
+2026-12-02,Frankfurt – Dortmund,Frankfurt thắng,Frankfurt,0.453,0.232,0.315,trung bình,0.28812,,0.453,5-2,Frankfurt thắng,1,2026-12-03,Dortmund,0.685,,1
+2026-12-02,Bournemouth – Brighton,Bournemouth thắng,Bournemouth,0.503,0.228,0.269,cao,0.44718,,0.503,0-0,Hòa,0,2026-12-03,Brighton,0.731,,1
+2026-12-02,Hull – Nottingham Forest,Nottingham Forest thắng,Nottingham Forest,0.333,0.267,0.4,thấp / khó đoán,0.48991,,0.4,1-1,Hòa,0,2026-12-03,Hull,0.667,,1
+2026-12-03,Tottenham – Fulham,Tottenham thắng,Tottenham,0.518,0.258,0.224,cao,0.55094,,0.518,1-1,Hòa,0,2026-12-04,Fulham,0.776,,1
+2026-12-04,Monza – Como,Como thắng,Como,0.301,0.253,0.446,trung bình,,,0.446,2-0,Monza thắng,0,2026-12-06,Monza,0.699,,0
+2026-12-04,Frosinone – Inter,Inter thắng,Inter,0.296,0.215,0.489,cao,,,0.489,4-4,Hòa,0,2026-12-06,Frosinone,0.704,,1
+2026-12-04,Lazio – Atalanta,Lazio thắng,Lazio,0.505,0.226,0.269,cao,0.48192,,0.505,2-2,Hòa,0,2026-12-07,Atalanta,0.731,,1
+2026-12-04,Juventus – Udinese,Juventus thắng,Juventus,0.586,0.237,0.177,cao,,,0.586,4-0,Juventus thắng,1,2026-12-07,Udinese,0.823,,1
+2026-12-04,Chelsea – Liverpool,Liverpool thắng,Liverpool,0.296,0.242,0.462,cao,0.46961,,0.462,3-0,Chelsea thắng,0,2026-12-06,Chelsea,0.704,,0
+2026-12-04,Aston Villa – Crystal Palace,Aston Villa thắng,Aston Villa,0.524,0.22,0.256,cao,0.58548,,0.524,3-3,Hòa,0,2026-12-06,Crystal Palace,0.744,,1
+2026-12-04,Man United – Coventry,Man United thắng,Man United,0.397,0.231,0.372,thấp / khó đoán,,,0.397,3-1,Man United thắng,1,2026-12-06,Coventry,0.628,,1
+2026-12-04,Brentford – Man City,Man City thắng,Man City,0.352,0.249,0.399,thấp / khó đoán,0.46601,,0.399,1-1,Hòa,0,2026-12-06,Brentford,0.648,,1
+2026-12-04,Newcastle – Sunderland,Newcastle thắng,Newcastle,0.457,0.258,0.285,cao,0.54166,,0.457,0-1,Sunderland thắng,0,2026-12-07,Sunderland,0.715,,0
+2026-12-04,Toulouse – PSG,PSG thắng,PSG,0.316,0.233,0.451,trung bình,,,0.451,0-2,PSG thắng,1,2026-12-05,Toulouse,0.684,,1
+2026-12-04,Bayern – Paderborn,Bayern thắng,Bayern,0.634,0.191,0.175,cao,,,0.634,1-0,Bayern thắng,1,2026-12-05,Paderborn,0.825,,1
+2026-12-05,Nottingham Forest – Brighton,Nottingham Forest thắng,Nottingham Forest,0.389,0.252,0.359,thấp / khó đoán,0.31319,,0.389,0-0,Hòa,0,2026-12-06,Brighton,0.641,,1
+2026-12-05,Everton – Fulham,Everton thắng,Everton,0.41,0.263,0.327,trung bình,0.40019,,0.41,2-2,Hòa,0,2026-12-07,Fulham,0.673,,1
+2026-12-05,Schalke – Dortmund,Dortmund thắng,Dortmund,0.291,0.225,0.484,cao,0.59867,,0.484,0-1,Dortmund thắng,1,2026-12-07,Schalke,0.709,,1
+2026-12-06,Tottenham – Arsenal,Tottenham thắng,Tottenham,0.368,0.276,0.356,thấp / khó đoán,0.22941,,0.368,1-1,Hòa,0,2026-12-07,Arsenal,0.644,,1
+2026-12-06,Marseille – Nice,Marseille thắng,Marseille,0.402,0.217,0.381,thấp / khó đoán,0.47629,,0.402,1-0,Marseille thắng,1,2026-12-07,Nice,0.619,,1
+2026-12-08,Barcelona – Man City,Barcelona thắng,Barcelona,0.577,0.206,0.217,cao,0.49172,,0.577,2-1,Barcelona thắng,1,2026-12-09,Man City,0.783,,1
+2026-12-08,Aston Villa – PSG,PSG thắng,PSG,0.31,0.225,0.465,cao,0.50001,,0.465,1-1,Hòa,0,2026-12-09,Aston Villa,0.69,,1
+2026-12-08,Man United – RB Leipzig,RB Leipzig thắng,RB Leipzig,0.261,0.195,0.544,cao,0.28461,,0.544,1-1,Hòa,0,2026-12-09,Man United,0.739,,1
+2026-12-08,Napoli – Club Brugge,Napoli thắng,Napoli,0.471,0.215,0.314,cao,0.53141,,0.471,2-1,Napoli thắng,1,2026-12-09,Club Brugge,0.686,,1
+2026-12-08,Viking – Feyenoord,Viking thắng,Viking,0.434,0.237,0.329,trung bình,0.42736,,0.434,3-2,Viking thắng,1,2026-12-09,Feyenoord,0.671,,1
+2026-12-09,Arsenal – Real Madrid,Real Madrid thắng,Real Madrid,0.333,0.247,0.42,trung bình,0.32919,,0.42,2-4,Real Madrid thắng,1,2026-12-10,Arsenal,0.667,,1
+2026-12-09,PSV – Atlético Madrid,Atlético Madrid thắng,Atlético Madrid,0.376,0.227,0.397,thấp / khó đoán,0.51613,,0.397,1-1,Hòa,0,2026-12-10,PSV,0.624,,1
+2026-12-09,Stuttgart – Lille,Stuttgart thắng,Stuttgart,0.39,0.222,0.388,thấp / khó đoán,0.50119,,0.39,0-1,Lille thắng,0,2026-12-10,Lille,0.612,,0
+2026-12-09,LASK – Fenerbahçe,LASK thắng,LASK,0.439,0.227,0.334,trung bình,0.33668,,0.439,2-2,Hòa,0,2026-12-10,Fenerbahçe,0.666,,1
+2026-12-09,Slovan Bratislava – Shakhtar Donetsk,Shakhtar Donetsk thắng,Shakhtar Donetsk,0.183,0.22,0.597,cao,0.58889,,0.597,0-3,Shakhtar Donetsk thắng,1,2026-12-10,Slovan Bratislava,0.817,,1
+2026-12-10,Milan – Sunderland,Milan thắng,Milan,0.508,0.251,0.241,cao,0.53755,,0.508,3-0,Milan thắng,1,2026-12-15,Sunderland,0.759,,1
+2026-12-10,Marseille – Celta Vigo,Marseille thắng,Marseille,0.417,0.226,0.357,thấp / khó đoán,0.40369,,0.417,1-1,Hòa,0,2026-12-15,Celta Vigo,0.643,,1
+2026-12-10,Rennes – Dinamo Zagreb,Rennes thắng,Rennes,0.411,0.231,0.358,thấp / khó đoán,0.54348,,0.411,2-1,Rennes thắng,1,2026-12-15,Dinamo Zagreb,0.642,,1
+2026-12-10,Jagiellonia – Crystal Palace,Jagiellonia thắng,Jagiellonia,0.565,0.214,0.221,cao,0.19932,,0.565,2-2,Hòa,0,2026-12-15,Crystal Palace,0.779,,1
+2026-12-14,Hull City – Tottenham,Tottenham thắng,Tottenham,0.327,0.273,0.4,thấp / khó đoán,0.52611,,0.4,2-0,Hull City thắng,0,2026-12-15,Hull City,0.673,0.79047,0
+2026-12-15,Bologna – Palermo,Bologna thắng,Bologna,0.564,0.221,0.215,cao,0.59439,,0.564,1-1,Hòa,0,2026-12-16,Palermo,0.785,0.8295,1
+2026-12-16,Liverpool – Bournemouth,Liverpool thắng,Liverpool,0.456,0.224,0.32,trung bình,0.50957,,0.456,4-2,Liverpool thắng,1,2026-12-17,Bournemouth,0.68,0.75282,1
+2026-12-16,Napoli – Fiorentina,Napoli thắng,Napoli,0.455,0.246,0.299,cao,0.56736,,0.455,1-1,Hòa,0,2026-12-17,Fiorentina,0.701,0.79744,1
+2026-12-16,Crystal Palace – Sunderland,Crystal Palace thắng,Crystal Palace,0.405,0.237,0.358,thấp / khó đoán,0.46154,,0.405,1-0,Crystal Palace thắng,1,2026-12-17,Sunderland,0.642,0.73788,1
