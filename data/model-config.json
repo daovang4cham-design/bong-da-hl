@@ -1,0 +1,243 @@
+{
+  "version": 2,
+  "updated": "2026-12-10",
+  "model": "Poisson, independent goals",
+  "xg_blend": {
+    "season_weight": 0.5,
+    "last6_weight": 0.5
+  },
+  "lambda": "lambda_home = (attH + defA)/2 + home_adv/2 + ppg_shift/2 + abs_adj_home; lambda_away = (attA + defH)/2 - home_adv/2 - ppg_shift/2 + abs_adj_away",
+  "home_adv_goals": 0.25,
+  "ppg_prior": {
+    "k": 0.2,
+    "formula": "ppg_shift = (PPG_home - PPG_away) * k / 2 (league points per game this season)",
+    "added": "2026-11-30",
+    "evidence": "284-match backtest: acc 54.9->55.3%, logloss 0.9839->0.9758; both halves not worse"
+  },
+  "absence_fatigue_adj_max_total_goals": 0.3,
+  "confidence": {
+    "cao": ">=15 pts lead over next outcome",
+    "trung binh": "8-15",
+    "thap": "<8"
+  },
+  "backtest_with_v2": {
+    "n": 348,
+    "acc": 0.532,
+    "by_conf": {
+      "cao": "119/187=63.6%",
+      "trung binh": "34/73=46.6%",
+      "thap": "32/88=36.4%"
+    },
+    "source": "d1206/bt/bt1206.py – 5 leagues, whole 2026/27 season to 05/12 (each team ≥6 prior matches), past-only xG, same v2 formula; replaces the 284-match count (18/09–28/11) as the larger, more recent sample",
+    "ll": 0.9904,
+    "brier": 0.5892
+  },
+  "rejected": [
+    "home_adv 0.2/0.3/0.35",
+    "last6 weight 0.25/0.35",
+    "ppg k=0.3",
+    "bookmaker blend (user wants non-odds picks)",
+    "npxG replace (acc up 55.3->56.3% but logloss/brier worse)",
+    "xG/xGOT blends 70/30 and 50/50 (overall slightly better, worse on alt-half B and chrono last 142 — not kept, overfit risk)",
+    "shots-volume blend",
+    "venue-specific xG shrink",
+    "league-only rest-day penalty (fixture list misses cups/Europe)",
+    "possession-edge prior (calibration nicer, weak theory, acc dips on some splits)"
+  ],
+  "como_review_2026-11-30": {
+    "kept": "none — current v2 (xG 50/50 season+l6, home_adv 0.25, ppg k=0.2) unchanged",
+    "baseline_v2": {
+      "n": 284,
+      "acc": 0.5528,
+      "logloss": 0.9758,
+      "brier": 0.5786
+    },
+    "note": "Como methods are mainly recruitment/performance, not public match-forecast models. Free-data proxies were tested without bookmaker odds as input or benchmark."
+  },
+  "adhoc_cross_league_2026-12-01": {
+    "status": "expert input, not backtested, not part of v2 core",
+    "rule": "lower-division team: xG_for x0.65, xG_against x1.40; ppg_shift=0 when teams are from different leagues",
+    "used_for": "Bayern–Hertha DFB Pokal 2026-12-01"
+  },
+  "bookmaker_inputs": "none (verified 2026-12-02)",
+  "review_2026-12-02": {
+    "reviewed": "3 matches of 2026-12-01 (3/3 correct)",
+    "change": "none – error types below 5-repeat threshold; v2 unchanged",
+    "watch": "cross-league cup factor possibly too soft (Bayern xG 3.39 vs Hertha 0.88); collect more cup ties"
+  },
+  "data_source_note_2026-12-02": "FotMob JSON API returns 401; use public page __NEXT_DATA__ via d1202/fm.py (same structure)",
+  "review_2026-12-03": {
+    "reviewed": "7 matches of 2026-12-02 (4/7 correct); running 9/18",
+    "change": "none – bad-luck type at 6 but not a model error (draw rate 28% live vs model ~24%, backtest shows draws not under-predicted); model-bias type at 3 (<5); v2 unchanged",
+    "watch": "away picks on poor away record (Hull–Forest); red-card CB absence +0.10 maybe too large"
+  },
+  "adhoc_combo_2026-12-04": {
+    "matches": "Monza–Como, Frosinone–Inter, Lazio–Atalanta, Juventus–Udinese (Serie A rd 14)",
+    "model": "v2 unchanged",
+    "bookmaker_inputs": "none; screenshot % raw reference only",
+    "files": "excel/combo-2026-12-04.xlsx, combo1204/"
+  },
+  "adhoc_combo_AB_2026-12-04": {
+    "matches": "A: Chelsea–Liverpool, Villa–Palace, Man United–Coventry, Brentford–Man City, Newcastle–Sunderland. B: Toulouse–PSG, Bayern–Paderborn (Bundesliga md 12), Chelsea–Liverpool, Villa–Palace, Monza–Como",
+    "model": "v2 unchanged",
+    "bookmaker_inputs": "none; screenshot % raw reference only",
+    "files": "excel/combo-A-2026-12-04.xlsx, excel/combo-B-2026-12-04.xlsx, combo2/",
+    "combo_A": "legs 70.4/77.8/76.9/75.1/74.1; product 23.4% vs BE 24.4%; weakest Chelsea-No",
+    "combo_B": "legs 68.4/63.4/70.4/77.8/44.6; product 10.6% vs BE 27.6%; weakest Como win",
+    "confidence_bands": "use backtest_with_v2 in this file (66.4/48.2/38.2), not the older 66.9/47.1/38.8 count"
+  },
+  "review_2026-12-04": {
+    "reviewed": "Tottenham–Fulham 03/12 (0/1); running 9/19",
+    "change": "none – model-bias type at 4 (<5); v2 unchanged",
+    "watch": "whole position group missing (e.g. all wingers) may need larger absence adjustment",
+    "display_rule": "round H/D/A with largest remainder so shown % sum to 100; confidence uses unrounded gap"
+  },
+  "daily_2026-12-04": {
+    "matches": "Chelsea–Liverpool, Aston Villa–Crystal Palace (HL ask filter 0.40–0.60)",
+    "file": "excel/bong-da-2026-12-04.xlsx",
+    "data": "d1204/",
+    "bookmaker_inputs": "none"
+  },
+  "review_2026-12-05": {
+    "reviewed": "Bayern–Paderborn, Toulouse–PSG 04/12 (2/2); running 11/21",
+    "change": "none – model-bias type at 4 (<5); v2 unchanged",
+    "watch": "big team missing 6+ starters incl. keeper: consider defence penalty too (Bayern xGA 2.37 vs Paderborn)"
+  },
+  "daily_2026-12-05": {
+    "matches": "Chelsea–Liverpool, Villa–Palace, Forest–Brighton, Brentford–Man City, Lazio–Atalanta, Everton–Fulham, Newcastle–Sunderland, Schalke–Dortmund (HL ask filter 0.40–0.60; Villarreal–Real Sociedad qualified but cut by ~8 cap)",
+    "file": "excel/bong-da-2026-12-05.xlsx",
+    "data": "d1205/",
+    "bookmaker_inputs": "none"
+  },
+  "backtest_with_v2_284_2026-11-30": {
+    "n": 284,
+    "acc": 0.553,
+    "by_conf": {
+      "cao": "101/152=66.4%",
+      "trung binh": "27/56=48.2%",
+      "thap": "29/76=38.2%"
+    }
+  },
+  "review_2026-12-06": {
+    "reviewed": "7 matches of 05–06/12 (1/7 correct: MU–Coventry); running 12/28",
+    "error_types_cumulative": "model bias/wrong input 7 (Chelsea–Liverpool, Monza–Como, Frosinone–Inter added), bad luck 9",
+    "trigger": "model-bias type >=5 and live away picks 2/9 -> re-tested on extended 348-match backtest",
+    "tested": {
+      "v2": "185/348 ll 0.9904 br 0.5892",
+      "hadv 0.30": "184/348 ll 0.9902 (acc worse, chrono-last-third worse)",
+      "hadv 0.35": "185/348 ll 0.9906 (altA ll worse)",
+      "venue xG split w0.5 shrink n/(n+6)": "187/348 ll 0.9916 (calibration worse)",
+      "venue xG w1.0": "186/348 ll 0.9945",
+      "venue points prior k0.1": "183/348 ll 0.9875",
+      "venue points prior k0.2": "183/348 ll 0.9853 (acc worse, altB acc 98 vs 102)"
+    },
+    "backtest_away_picks": "v2 away picks 61/119=51.3% vs home picks 124/229=54.1% -> no systematic away-pick bias; live 2/9 consistent with small-sample noise",
+    "change": "none – no variant improves accuracy without worsening calibration or a split; v2 unchanged",
+    "watch": "teams rotating before a European week (Como, Liverpool); recent-form surge of strong home sides (Frosinone, Chelsea)"
+  },
+  "daily_2026-12-06": {
+    "matches": "Tottenham–Arsenal, Newcastle–Sunderland, Lazio–Atalanta, Marseille–Nice, Everton–Fulham (HL ask filter 0.40–0.60; Schalke–Dortmund now 0.607, Atlético 0.614, Real Madrid 0.635, Juventus 0.674 excluded)",
+    "file": "excel/bong-da-2026-12-06.xlsx",
+    "data": "d1206/",
+    "bookmaker_inputs": "none"
+  },
+  "review_2026-12-07": {
+    "reviewed": "7 matches of 06/12 (3/7 correct); running 15/35 (lớn 7/16, vừa 6/9, nhỏ 2/10)",
+    "error_types_cumulative": "bad luck 12, model bias/wrong input 8, right-with-help 4, right-clean 11",
+    "tested": {
+      "ppg k=0.15": "181/348 ll 0.9920",
+      "ppg k=0.1": "183/348 ll 0.9936",
+      "ppg k=0": "183/348 ll 0.9973"
+    },
+    "change": "none – lower points prior worse on accuracy and log loss; v2 unchanged",
+    "source": "d1207/bt/out1207.txt"
+  },
+  "daily_2026-12-07": {
+    "matches": "none qualified (only Sevilla–Malaga in window; asks 0.678/0.205/0.121)",
+    "file": "none",
+    "data": "d1207/",
+    "bookmaker_inputs": "none"
+  },
+  "adhoc_cross_league_2026-12-08": {
+    "status": "ad-hoc cross-league input, not backtested, not part of v2 core",
+    "rule": "Champions League league-phase ties between clubs from different domestic leagues: ppg_shift = 0 (as 2026-12-01). Top-5 domestic leagues (EPL, LaLiga, Serie A, Bundesliga, Ligue 1) treated as comparable -> domestic v2 xG rates unchanged. For a club from a non-top-5 league (Belgian Pro League, Eredivisie, Eliteserien, ...), each v2 xG rate (attack = 50% domestic season + 50% domestic last6; defence likewise) is blended 50/50 with that club's own 2026/27 Champions League league-phase xG per game (FotMob UCL xG table, 5 matches): rate = 0.5*domestic_v2_rate + 0.5*UCL_phase_rate. Home advantage 0.25 and absence/fatigue cap ±0.3 unchanged.",
+    "ucl_weight_non_top5": 0.5,
+    "top5_leagues": [
+      "EPL",
+      "LaLiga",
+      "SerieA",
+      "Bundesliga",
+      "Ligue1"
+    ],
+    "why": "Domestic xG of non-top-5 sides overstates strength vs Champions League opposition (e.g. Viking domestic 2.39/1.30 vs UCL 1.03/2.33; Feyenoord 2.43/1.08 vs 0.74/1.51 per game). UCL-phase xG is the only common-scale evidence; 50/50 keeps half the larger domestic sample.",
+    "used_for": "Barcelona–Man City, Aston Villa–PSG, Man United–RB Leipzig, Napoli–Club Brugge, Viking–Feyenoord (UCL MD6, 09/12/2026 UTC+7)",
+    "review": "review after results; collect more cross-league European ties before formalising"
+  },
+  "adhoc_no_domestic_xg_2026-12-09": {
+    "status": "ad-hoc cross-league input, not backtested, not part of v2 core",
+    "rule": "Extension of adhoc_cross_league_2026-12-08: when FotMob has no domestic xG for a non-top-5 club (Slovak league, Ukrainian Premier League), attack/defence = 100% of that club's own 2026/27 UCL league-phase xG per game (5 matches). Home advantage 0.25, absence cap ±0.3, ppg_shift 0 unchanged.",
+    "used_for": "Slovan Bratislava–Shakhtar Donetsk (UCL MD6, 00:45 10/12/2026 UTC+7)",
+    "review": "small sample; review after result"
+  },
+  "review_2026-12-09": {
+    "reviewed": "5 UCL matches of 08/12 (3/5 correct); running 18/40 (lớn 9/20, vừa 7/10, nhỏ 2/10)",
+    "error_types_cumulative": "bad luck 13, model bias/wrong input 9, right-with-help 5, right-clean 13",
+    "change": "none – new bias case (Villa–PSG) is cross-league; only 5 cross-league ties reviewed, too few for a change; domestic v2 already re-tested 06/12 and 07/12"
+  },
+  "daily_2026-12-09": {
+    "matches": "Arsenal–Real Madrid, PSV–Atlético Madrid, Stuttgart–Lille, LASK–Fenerbahçe, Slovan Bratislava–Shakhtar Donetsk (HL ask filter 0.40–0.60)",
+    "file": "excel/bong-da-2026-12-09.xlsx",
+    "data": "d1209/",
+    "bookmaker_inputs": "none"
+  },
+  "adhoc_uel_2026-12-10": {
+    "status": "ad-hoc cross-league input, not backtested, not part of v2 core",
+    "rule": "Europa League league-phase ties: same as adhoc_cross_league_2026-12-08 and adhoc_no_domestic_xg_2026-12-09, using the club's own 2026/27 UEL league-phase xG per game (FotMob league 73) instead of UCL xG.",
+    "used_for": "Milan–Sunderland, Marseille–Celta, Rennes–Dinamo Zagreb (Dinamo 100% UEL xG), Jagiellonia–Crystal Palace (Jagiellonia 50/50) – UEL MD6, 11/12/2026 UTC+7"
+  },
+  "adhoc_closed_doors_2026-12-10": {
+    "status": "ad-hoc expert input, not backtested",
+    "rule": "Match behind closed doors (UEFA sanction): home_adv_goals halved 0.25 -> 0.125 for that match only.",
+    "used_for": "Marseille–Celta Vigo (UEL MD6)"
+  },
+  "review_2026-12-10": {
+    "reviewed": "5 UCL matches of 09/12 (2/5 correct); running 20/45 (lớn 10/21, vừa 8/12, nhỏ 2/12)",
+    "error_types_cumulative": "bad luck 14, model bias/wrong input 11, right-with-help 5, right-clean 15",
+    "change": "none – cross-league ties 10 reviewed (5 right); top-5-vs-top-5 inflation bias 2 cases (<5); domestic v2 unchanged"
+  },
+  "review_2026-12-15": {
+    "reviewed": "4 UEL matches of 10/12 + Hull–Tottenham 14/12 (2/5 correct); running 22/50 (lớn 11/23, vừa 8/12, nhỏ 3/15); No đội yếu hơn 41/50",
+    "error_types_cumulative": "bad luck 16, model bias/wrong input 12, right-with-help 5, right-clean 17",
+    "change": "none – cross-league sub-types at 2 each (<5), no backtest for cross-league ties; v2 unchanged",
+    "watch": "lower-division cup factor x0.65/x1.40 (2nd use: Bologna–Palermo, Palermo = Serie B leader)"
+  },
+  "daily_2026-12-15": {
+    "matches": "Bologna–Palermo (Coppa Italia 1/8; HL Yes ask 0.594); Man City–Bradford excluded (0.883)",
+    "file": "excel/bong-da-2026-12-15.xlsx",
+    "data": "d1215/",
+    "bookmaker_inputs": "none",
+    "combo": "none (1 match)"
+  },
+  "totalis_fees_2026-12-15": {
+    "single_builder": "max(0.1%, 0.6% x (1 - price)) rounded down to 0.001%",
+    "hl_settle_estimate": 0.0014,
+    "combo_entry": 0.015,
+    "combo_profit": 0.01,
+    "source": "docs.totalis.trade/hyperliquid/limits-and-fees; hip4.io/fees (HL settle fee not published, tier-0 taker x2 at deployerFeeScale 1)"
+  },
+  "review_2026-12-16": {
+    "reviewed": "Bologna–Palermo 15/12 (Yes wrong 1-1, No right)",
+    "change": "none – lower-division cup conversion wrong in both directions over 2 cases; v2 unchanged",
+    "running": "Yes 22/51, No 42/51"
+  },
+  "review_2026-12-17": {
+    "reviewed": "3 cup ties of 16/12: Liverpool–Bournemouth 4-2 (Yes right), Napoli–Fiorentina 1-1 at 90' (Yes wrong), Crystal Palace–Sunderland 1-0 (Yes right); No right 3/3",
+    "change": "none – bad luck 17, model bias/wrong input 13 (no new model-bias case); same-league rotation adjustments looked right; v2 unchanged",
+    "running": "Yes 24/54 (lớn 11/25, vừa 9/13, nhỏ 4/16), No 45/54 (lớn 21/25, vừa 11/13, nhỏ 13/16); combos 0/0",
+    "bookmaker_inputs": "none"
+  },
+  "daily_2026-12-17": {
+    "matches": "none – no football market to 22:00 18/12 UTC+7 with a team-win Yes ask 0.40–0.60 (Fleetwood–Everton 0.076/0.765, Real Avila–Real Madrid 0.021/0.955)",
+    "data": "d1217/hl.json"
+  }
+}
